@@ -1,4 +1,9 @@
-# Implement this configuration file
 services:
   web:
-    # ...
+    image: wizard-almanac:${APP_VERSION:-1.0.0}
+    container_name: wizard-almanac
+    ports:
+      - "5000:5000"
+    environment:
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+    restart: unless-stopped
